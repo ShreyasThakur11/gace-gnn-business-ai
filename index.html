@@ -3,200 +3,159 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GACE Live GNN Simulation — Customer Engagement &amp; Brand Loyalty</title>
+<title>GACE Live GNN Simulation — Apple, Orange &amp; Banana</title>
 <style>
   :root {
-    --navy: #0f172a; --blue: #2563eb; --teal: #0d9488; --amber: #d97706;
-    --rose: #dc2626; --slate: #475569; --bg: #f8fafc; --card: #ffffff;
-    --border: #e2e8f0;
+    --blue-dark: #1e3a8a;
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+    --orange: #f97316;
+    --orange-dark: #ea580c;
+    --orange-light: #fff7ed;
+    --white: #ffffff;
+    --slate: #475569;
+    --border: #dbeafe;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--navy); line-height: 1.5; }
-  header { background: var(--navy); color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  header h1 { font-size: 1.25rem; font-weight: 700; }
-  header p { font-size: 0.83rem; color: #94a3b8; }
+  body { background: #f8fbff; color: var(--blue-dark); line-height: 1.5; }
+
+  header { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%); color: var(--white); padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 4px solid var(--orange); }
+  header h1 { font-size: 1.3rem; font-weight: 800; }
+  header p { font-size: 0.84rem; color: #dbeafe; }
   .header-actions { display: flex; gap: 10px; align-items: center; }
-  .btn-download { background: #10b981; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; }
-  .btn-download:hover { background: #059669; }
-  .badge { background: rgba(37,99,235,0.25); color: #93c5fd; padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1px solid rgba(147,197,253,0.3); }
+  .btn-download { background: var(--orange); color: var(--white); text-decoration: none; padding: 9px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; transition: background 0.15s; }
+  .btn-download:hover { background: var(--orange-dark); }
+  .badge { background: rgba(255,255,255,0.16); color: var(--white); padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; border: 1px solid rgba(255,255,255,0.35); }
 
-  nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 28px; display: flex; gap: 6px; overflow-x: auto; }
-  .tab-btn { background: none; border: none; padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: var(--slate); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
-  .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+  nav { background: var(--white); border-bottom: 2px solid var(--border); padding: 0 28px; display: flex; gap: 6px; overflow-x: auto; }
+  .tab-btn { background: none; border: none; padding: 14px 16px; font-size: 0.9rem; font-weight: 700; color: var(--slate); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .tab-btn.active { color: var(--orange-dark); border-bottom-color: var(--orange); }
 
-  main { max-width: 1220px; margin: 22px auto; padding: 0 18px 48px; }
+  main { max-width: 1240px; margin: 22px auto; padding: 0 18px 48px; }
   .panel { display: none; }
   .panel.active { display: block; }
 
-  .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 20px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  @media (max-width: 920px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  @media (max-width: 940px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
-  .card h2 { font-size: 1.06rem; margin-bottom: 6px; color: var(--navy); }
-  .card h3 { font-size: 0.93rem; margin-bottom: 6px; color: var(--navy); }
-  .muted { color: var(--slate); font-size: 0.86rem; }
+  .card { background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(37,99,235,0.06); }
+  .card h2 { font-size: 1.08rem; margin-bottom: 6px; color: var(--blue-dark); }
+  .card h3 { font-size: 0.93rem; margin-bottom: 6px; color: var(--blue-dark); }
+  .muted { color: var(--slate); font-size: 0.85rem; }
 
-  .post-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; transition: border-color 0.2s, background 0.2s; }
-  .post-card.liked { border-color: var(--blue); background: #eff6ff; }
+  .post-card { border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: var(--white); transition: all 0.2s; }
+  .post-card.liked { border-color: var(--orange); background: var(--orange-light); }
   .post-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-  .brand-tag { font-weight: 800; font-size: 0.88rem; color: var(--navy); }
-  .cat-tag { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: var(--slate); font-weight: 600; }
-  .post-actions { display: flex; gap: 8px; margin-top: 10px; }
-  .act-btn { padding: 5px 11px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-  .act-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .brand-tag { font-weight: 800; font-size: 0.9rem; padding: 2px 10px; border-radius: 6px; }
+  .brand-apple { background: #dbeafe; color: var(--blue-dark); }
+  .brand-orange { background: #ffedd5; color: var(--orange-dark); }
+  .brand-banana { background: #eff6ff; color: var(--blue); border: 1px solid #93c5fd; }
+  .cat-tag { font-size: 0.75rem; padding: 2px 9px; border-radius: 999px; background: var(--blue-light); color: var(--blue-dark); font-weight: 700; }
 
-  .pill-group { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-  .pill { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: #f1f5f9; color: var(--navy); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
-  .pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-  .pill.teal.active { background: var(--teal); border-color: var(--teal); }
-  .pill.amber.active { background: var(--amber); border-color: var(--amber); }
+  .post-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+  .act-btn { padding: 5px 12px; border-radius: 6px; border: 1.5px solid #bfdbfe; background: var(--white); color: var(--blue-dark); font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+  .act-btn:hover { border-color: var(--orange); }
+  .act-btn.active { background: var(--orange); color: var(--white); border-color: var(--orange); }
 
-  .kpi-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
-  .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--blue); }
-  .kpi-lbl { font-size: 0.76rem; color: var(--slate); margin-top: 2px; }
+  .mech-box { border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #f8fbff; }
+  .mech-title { font-size: 0.83rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px; }
+  .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: var(--white); padding: 6px 9px; border-radius: 6px; border: 1px solid var(--border); color: var(--blue-dark); margin: 6px 0; overflow-x: auto; }
 
-  .bar-wrap { margin-bottom: 10px; }
-  .bar-top { display: flex; justify-content: space-between; font-size: 0.83rem; font-weight: 600; }
+  .bar-wrap { margin-bottom: 9px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 0.83rem; font-weight: 700; }
   .bar-bg { background: #e2e8f0; border-radius: 6px; height: 12px; overflow: hidden; margin-top: 4px; }
   .bar-fill { height: 100%; transition: width 0.3s ease; }
 
-  .slider-row { margin: 12px 0; }
-  .slider-row label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
-  input[type=range] { width: 100%; accent-color: var(--blue); }
+  .kpi-box { background: var(--white); border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+  .kpi-val { font-size: 1.4rem; font-weight: 800; color: var(--blue); }
+  .kpi-lbl { font-size: 0.76rem; color: var(--slate); margin-top: 2px; }
 
-  .step-item { display: flex; gap: 14px; padding: 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px; background: #fff; }
-  .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+  .pill-group { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .pill { padding: 7px 13px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--white); color: var(--blue-dark); font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+  .pill.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+  .pill.orange.active { background: var(--orange); border-color: var(--orange); }
+
+  .slider-row { margin: 12px 0; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+  input[type=range] { width: 100%; accent-color: var(--orange); }
+
+  .step-item { display: flex; gap: 14px; padding: 14px; border-radius: 10px; border: 1.5px solid var(--border); margin-bottom: 10px; background: var(--white); }
+  .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--orange); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
 
   svg { width: 100%; height: auto; display: block; }
-  .bar-label { font-size: 11px; fill: #334155; font-weight: 600; }
+  .bar-label { font-size: 11px; fill: #1e3a8a; font-weight: 700; }
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>GACE Live GNN Simulation: Customer Engagement &amp; Brand Loyalty</h1>
-    <p>Ma, Hu, Lu, &amp; Bhattacharyya (<em>Information Systems Research</em>, 2025) — AI &amp; ML in Business</p>
+    <h1>GACE Live GNN Simulation — Apple, Orange &amp; Banana</h1>
+    <p>Ma, Hu, Lu, &amp; Bhattacharyya (<em>Information Systems Research</em>, 2025) — In-Depth Mechanism &amp; Business ROI</p>
   </div>
   <div class="header-actions">
     <a class="btn-download" href="./GACE_GNN_Business_Presentation.pptx" download>Download PPTX</a>
-    <span class="badge">Live GNN Demo</span>
+    <span class="badge">AI &amp; ML in Business</span>
   </div>
 </header>
 
 <nav>
-  <button class="tab-btn active" onclick="switchTab('feed', this)">1. Live Multi-Post Feed (Try Clicking!)</button>
-  <button class="tab-btn" onclick="switchTab('how', this)">2. How GNN &amp; Metapaths Work</button>
-  <button class="tab-btn" onclick="switchTab('why', this)">3. Why GNN Beats Current Models</button>
-  <button class="tab-btn" onclick="switchTab('roi', this)">4. Business ROI Simulator</button>
-  <button class="tab-btn" onclick="switchTab('use', this)">5. How to Use It (Playbook)</button>
+  <button class="tab-btn active" onclick="switchTab('feed', this)">1. Live Interactive Mechanism (Apple · Orange · Banana)</button>
+  <button class="tab-btn" onclick="switchTab('why', this)">2. Why GNN Beats Current Models</button>
+  <button class="tab-btn" onclick="switchTab('roi', this)">3. Business ROI Simulator</button>
+  <button class="tab-btn" onclick="switchTab('use', this)">4. How to Use It (Playbook)</button>
 </nav>
 
 <main>
-  <!-- TAB 1: LIVE MULTI-POST INTERACTIVE FEED -->
+  <!-- TAB 1: IN-DEPTH INTERACTIVE MECHANISM -->
   <section id="tab-feed" class="panel active">
     <div class="grid-2">
+      <!-- LEFT: SOCIAL MEDIA FEED -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h2>Social Media Feed (Click Like / Comment / Share)</h2>
-          <button class="act-btn" onclick="resetFeed()">Reset Interactions</button>
+          <h2>Step 1: Interact With Brand Posts</h2>
+          <button class="act-btn" onclick="resetFeed()">Reset All</button>
         </div>
-        <p class="muted" style="margin-bottom:12px;">Interact with any posts below. Watch the GNN on the right update your <strong>Brand Loyalty (UPBP)</strong>, <strong>Similar Brand (UPBBP)</strong>, and <strong>Peer Influence (UPUP)</strong> in real time!</p>
+        <p class="muted" style="margin-bottom:12px;">Click <strong>Like</strong>, <strong>Comment</strong>, or <strong>Share</strong> on posts from <strong>Apple</strong>, <strong>Orange</strong>, and <strong>Banana</strong> to watch every stage of the GACE Graph Neural Network execute live.</p>
         <div id="feed-list"></div>
       </div>
 
+      <!-- RIGHT: IN-DEPTH GACE MECHANISM -->
       <div class="card">
-        <h2>Your Live GNN Profile &amp; Next-Post Predictions</h2>
-        <p class="muted" style="margin-bottom:10px;">Learned Attention Weights (&beta;) from your graph edges:</p>
+        <h2>Step 2: In-Depth GACE Mechanism Trace</h2>
 
-        <div id="live-gnn-bars"></div>
-
-        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
-        <h3>Brand Loyalty Breakdown (Learned from Your Clicks)</h3>
-        <div id="brand-loyalty-bars" style="margin-top:8px;"></div>
-
-        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
-        <h3>GACE Prediction: Will You Engage With a Brand's NEXT Post?</h3>
-        <p class="muted" style="margin-bottom:8px;">Used by marketers to decide who to target (avoiding 13% annoyance):</p>
-        <div id="next-post-preds" class="grid-2" style="grid-template-columns:1fr 1fr; gap:8px;"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 2: HOW GNN & GACE WORK -->
-  <section id="tab-how" class="panel">
-    <div class="grid-2">
-      <div class="card">
-        <h2>Interactive Customer-Brand Network (CBN) &amp; Metapaths</h2>
-        <p class="muted">Click a theory-driven metapath below to see how GACE passes messages across Users, Posts, and Brands.</p>
-        <div class="pill-group">
-          <button class="pill active" onclick="selectMetapath('UPUP', this)">UPUP (Similar User)</button>
-          <button class="pill teal" onclick="selectMetapath('UPBP', this)">UPBP (Brand Loyalty)</button>
-          <button class="pill amber" onclick="selectMetapath('UPBBP', this)">UPBBP (Similar Brand)</button>
+        <!-- Stage A: Live Graph -->
+        <div class="mech-box">
+          <div class="mech-title">A. Live Customer-Brand Network (CBN) &amp; Metapaths</div>
+          <svg viewBox="0 0 540 210" id="live-cbn-svg" style="background:#ffffff; border-radius:8px; border:1px solid #dbeafe;"></svg>
+          <div id="live-edges-text" class="muted" style="margin-top:6px; font-size:0.8rem;"></div>
         </div>
 
-        <svg viewBox="0 0 600 320" id="cbn-svg" style="background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">
-          <line id="e-u1-p1" x1="90" y1="160" x2="210" y2="90" stroke="#cbd5e1" stroke-width="2.5"/>
-          <line id="e-p1-u2" x1="210" y1="90" x2="350" y2="60" stroke="#cbd5e1" stroke-width="2.5"/>
-          <line id="e-u2-p2" x1="350" y1="60" x2="500" y2="90" stroke="#cbd5e1" stroke-width="2.5"/>
-          <line id="e-p1-b1" x1="210" y1="90" x2="290" y2="210" stroke="#cbd5e1" stroke-width="2.5"/>
-          <line id="e-b1-p3" x1="290" y1="210" x2="500" y2="195" stroke="#cbd5e1" stroke-width="2.5"/>
-          <line id="e-b1-b2" x1="290" y1="210" x2="390" y2="270" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="5,4"/>
-          <line id="e-b2-p4" x1="390" y1="270" x2="500" y2="270" stroke="#cbd5e1" stroke-width="2.5"/>
-
-          <circle cx="90" cy="160" r="28" fill="#1e293b"/>
-          <text x="90" y="157" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">User 1</text>
-          <text x="90" y="172" text-anchor="middle" fill="#93c5fd" font-size="10">(Target)</text>
-
-          <rect x="175" y="68" width="70" height="44" rx="8" fill="#2563eb"/>
-          <text x="210" y="94" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Post 1</text>
-
-          <circle cx="350" cy="60" r="24" fill="#475569"/>
-          <text x="350" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">User 2</text>
-
-          <rect x="465" y="68" width="80" height="44" rx="8" fill="#3b82f6"/>
-          <text x="505" y="94" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Post 2 (?)</text>
-
-          <polygon points="290,180 322,210 290,240 258,210" fill="#0d9488"/>
-          <text x="290" y="214" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Brand A</text>
-
-          <rect x="465" y="173" width="80" height="44" rx="8" fill="#0d9488"/>
-          <text x="505" y="199" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Post 3 (?)</text>
-
-          <polygon points="390,240 422,270 390,300 358,270" fill="#d97706"/>
-          <text x="390" y="274" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Brand B</text>
-
-          <rect x="465" y="248" width="80" height="44" rx="8" fill="#d97706"/>
-          <text x="505" y="274" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Post 4 (?)</text>
-        </svg>
-
-        <div id="metapath-explain" style="margin-top:12px; padding:12px; background:#eff6ff; border-radius:8px; border-left:4px solid #2563eb; font-size:0.88rem;"></div>
-      </div>
-
-      <div class="card">
-        <h2>Paper Example: Explainable Attention &amp; Time Decay</h2>
-        <p class="muted">From Paper Figure 5: two users engage with the same post for completely different reasons.</p>
-        <div class="pill-group">
-          <button class="pill active" onclick="showUserAttn(1, this)">User 1 (Brand Explorer)</button>
-          <button class="pill" onclick="showUserAttn(2, this)">User 2 (Brand Loyalist)</button>
+        <!-- Stage B: Neighborhood Aggregation -->
+        <div class="mech-box">
+          <div class="mech-title">B. Metapath Aggregation (Algorithm 1: Max-Pooling + Brand Affinity)</div>
+          <div class="formula" id="alg1-formula">H_v^(k) = ReLU( W_Φ · ( H_v^(k-1) ⊕ max_pool(Neighbors_Φ) ) + b_Φ )</div>
+          <div id="alg1-trace" class="muted" style="font-size:0.82rem;"></div>
         </div>
-        <div id="attn-bars" style="margin-top:14px;"></div>
 
-        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;">
-        <h3>Time-Aware Aggregation (&alpha;<sub>t</sub>)</h3>
-        <p class="muted" style="margin-bottom:10px;">Recent time windows receive higher weight in Algorithm 3:</p>
-        <div class="grid-2" style="grid-template-columns: repeat(4,1fr); gap:8px;">
-          <div class="kpi-box"><div class="kpi-val" style="font-size:1.1rem;">0.731</div><div class="kpi-lbl">T1 (Oldest)</div></div>
-          <div class="kpi-box"><div class="kpi-val" style="font-size:1.1rem;">0.881</div><div class="kpi-lbl">T2</div></div>
-          <div class="kpi-box"><div class="kpi-val" style="font-size:1.1rem;">0.953</div><div class="kpi-lbl">T3</div></div>
-          <div class="kpi-box"><div class="kpi-val" style="font-size:1.1rem; color:var(--teal);">0.982</div><div class="kpi-lbl">T4 (Latest)</div></div>
+        <!-- Stage C: Attention Weights & Time Decay -->
+        <div class="mech-box">
+          <div class="mech-title">C. Attention Layer (β<sub>Φ</sub>, Eqs. 5–6) &amp; Time Decay (α<sub>t</sub> = 0.982)</div>
+          <div id="live-gnn-bars"></div>
+        </div>
+
+        <!-- Stage D: MLP Next-Post Prediction -->
+        <div class="mech-box" style="background:var(--orange-light); border-color:#fed7aa; margin-bottom:0;">
+          <div class="mech-title" style="color:var(--orange-dark);">D. Final MLP Prediction: ŷ<sub>i,j</sub> = sigmoid(MLP(H<sub>u</sub> ⊕ H<sub>p</sub><sup>(0)</sup>))</div>
+          <p class="muted" style="margin-bottom:8px; font-size:0.8rem;">Probability you will engage with each company's <strong>next</strong> post (threshold ≥ 55% = Target Ad; else Skip to avoid 13% annoyance):</p>
+          <div id="next-post-preds" class="grid-3"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: WHY GNN BEATS CURRENT MODELS -->
+  <!-- TAB 2: WHY GNN BEATS CURRENT MODELS -->
   <section id="tab-why" class="panel">
     <div class="grid-2">
       <div class="card">
@@ -215,21 +174,21 @@
       <div class="card">
         <h2>Why GACE Beats Traditional Models</h2>
         <div class="step-item">
-          <div class="step-num" style="background:var(--rose);">✕</div>
+          <div class="step-num" style="background:var(--slate);">1</div>
           <div>
             <h3>Traditional ML (LogReg, SVM, Decision Trees, MLP)</h3>
             <p class="muted">Treats each user-post pair as an isolated row. Requires manual feature engineering and misses social influence &amp; brand networks. (MLP Accuracy: <strong>0.637</strong>)</p>
           </div>
         </div>
         <div class="step-item">
-          <div class="step-num" style="background:var(--amber);">~</div>
+          <div class="step-num" style="background:var(--blue);">2</div>
           <div>
             <h3>Standard Graph Models (DeepWalk, GraphSAGE, HAN, MAGNN)</h3>
             <p class="muted">Use random or heuristic paths without marketing theory, and lack temporal decay or Wikipedia brand-affinity edges. (Best Baseline MAGNN Acc: <strong>0.767</strong>)</p>
           </div>
         </div>
         <div class="step-item">
-          <div class="step-num" style="background:var(--teal);">✓</div>
+          <div class="step-num" style="background:var(--orange);">3</div>
           <div>
             <h3>GACE (Theory-Guided GNN + Attention + Time Decay)</h3>
             <p class="muted">Combines consumer behavior theory (UPUP, UPBP, UPBBP), LLM post categorization, and time decay to hit <strong>0.824 Accuracy (+7.43%)</strong> and <strong>0.889 Precision</strong>.</p>
@@ -239,7 +198,7 @@
     </div>
   </section>
 
-  <!-- TAB 4: BUSINESS ROI SIMULATOR -->
+  <!-- TAB 3: BUSINESS ROI SIMULATOR -->
   <section id="tab-roi" class="panel">
     <div class="grid-2">
       <div class="card">
@@ -260,26 +219,26 @@
         </div>
 
         <div class="grid-3" style="margin-top:16px;">
-          <div class="kpi-box"><div class="kpi-val" id="kpi-gace-cap" style="color:var(--teal);">325</div><div class="kpi-lbl">Interested Users Captured (GACE)</div></div>
-          <div class="kpi-box"><div class="kpi-val" id="kpi-rand-cap" style="color:var(--slate);">200</div><div class="kpi-lbl">Captured (Random)</div></div>
-          <div class="kpi-box"><div class="kpi-val" id="kpi-annoy" style="color:var(--amber);">9.8</div><div class="kpi-lbl">Annoyed Users (GACE)</div></div>
+          <div class="kpi-box"><div class="kpi-val" id="kpi-gace-cap" style="color:var(--orange-dark);">325</div><div class="kpi-lbl">Interested Users Captured (GACE)</div></div>
+          <div class="kpi-box"><div class="kpi-val" id="kpi-rand-cap" style="color:var(--blue);">200</div><div class="kpi-lbl">Captured (Random)</div></div>
+          <div class="kpi-box"><div class="kpi-val" id="kpi-annoy" style="color:var(--blue-dark);">9.8</div><div class="kpi-lbl">Annoyed Users (GACE)</div></div>
         </div>
-        <p id="roi-summary" class="muted" style="margin-top:12px; font-weight:600; color:var(--navy);"></p>
+        <p id="roi-summary" class="muted" style="margin-top:12px; font-weight:700; color:var(--blue-dark);"></p>
       </div>
 
       <div class="card">
         <h2>Cumulative Gains Curve (Paper Figure 6)</h2>
-        <p class="muted">Orange: GACE targeting | Dashed: Random outreach | Red dot: Your current reach %</p>
+        <p class="muted">Orange: GACE targeting | Blue Dashed: Random outreach | Red dot: Your current reach %</p>
         <svg id="gains-svg" viewBox="0 0 500 320" style="margin-top:10px;"></svg>
       </div>
     </div>
   </section>
 
-  <!-- TAB 5: HOW TO USE IT -->
+  <!-- TAB 4: HOW TO USE IT -->
   <section id="tab-use" class="panel">
     <div class="card">
       <h2>5-Step Business Implementation Playbook</h2>
-      <p class="muted" style="margin-bottom:16px;">How a company deploys GACE for social media marketing on Instagram, Facebook, X, or YouTube:</p>
+      <p class="muted" style="margin-bottom:16px;">How a company deploys GACE for social media marketing:</p>
       <div class="step-item"><div class="step-num">1</div><div><h3>Collect Interaction Logs &amp; Segment by Time</h3><p class="muted">Export likes, comments, shares, post IDs, and brand IDs. Split into chronological windows (e.g., T1–T4) to capture evolving trends.</p></div></div>
       <div class="step-item"><div class="step-num">2</div><div><h3>Encode Post Content Automatically</h3><p class="muted">Combine GloVe word embeddings with LLM (GPT) classification into 6 categories: Product Promotion, Discounts, News, Entertainment, Engagement, Support.</p></div></div>
       <div class="step-item"><div class="step-num">3</div><div><h3>Quantify Brand Affinities</h3><p class="muted">Embed each brand's Wikipedia page (or brand bio) and compute cosine similarity C(b<sub>i</sub>, b<sub>j</sub>) to create weighted brand-brand edges.</p></div></div>
@@ -297,24 +256,24 @@ function switchTab(id, btn) {
   btn.classList.add('active');
 }
 
-// TAB 1: LIVE MULTI-POST INTERACTIVE FEED
+// Imaginary Companies: Apple, Orange, Banana
 const posts = [
-  { id: 1, brand: "Nike",    cat: "Product Promotion", text: "New Air Max Pulse just dropped! Built for all-day street comfort.", peers: 42 },
-  { id: 2, brand: "Nike",    cat: "Discounts",         text: "Flash Weekend Sale: 25% off all Nike Running gear.", peers: 68 },
-  { id: 3, brand: "Adidas",  cat: "Entertainment",     text: "Behind the scenes with our marathon athletes in Tokyo.", peers: 31 },
-  { id: 4, brand: "Adidas",  cat: "Product Promotion", text: "Ultraboost Light — our lightest running shoe ever.", peers: 54 },
-  { id: 5, brand: "Sephora", cat: "Discounts",         text: "Beauty Insider Event: 20% off skincare & fragrances.", peers: 49 },
-  { id: 6, brand: "Apple",   cat: "Informational",     text: "How Apple Watch tracks heart health & sleep stages.", peers: 61 }
+  { id: 1, brand: "Apple",  cls: "brand-apple",  cat: "Product Promotion", text: "Fresh Harvest Drop: Crisp Honeycrisp Apples delivered in 24 hours!", peers: 58 },
+  { id: 2, brand: "Apple",  cls: "brand-apple",  cat: "Discounts",         text: "Weekend Deal: 25% off all Apple Juice & Orchard Packs.", peers: 72 },
+  { id: 3, brand: "Orange", cls: "brand-orange", cat: "Entertainment",     text: "Behind the scenes at our sunny Valencia Orange groves.", peers: 44 },
+  { id: 4, brand: "Orange", cls: "brand-orange", cat: "Product Promotion", text: "Cold-pressed Vitamin C Orange Boost — zero added sugar.", peers: 63 },
+  { id: 5, brand: "Banana", cls: "brand-banana", cat: "Informational",     text: "Why Banana smoothies are the #1 pre-workout energy fuel.", peers: 39 },
+  { id: 6, brand: "Banana", cls: "brand-banana", cat: "Discounts",         text: "Buy 2 Banana Oat Bundles, get 1 free today only!", peers: 51 }
 ];
 
+// Brand-to-Brand cosine similarity C(b_i, b_j) (Section 3.1.3)
 const brandSim = {
-  Nike:    { Nike: 1.0, Adidas: 0.88, Apple: 0.30, Sephora: 0.12 },
-  Adidas:  { Nike: 0.88, Adidas: 1.0, Apple: 0.28, Sephora: 0.14 },
-  Sephora: { Nike: 0.12, Adidas: 0.14, Apple: 0.22, Sephora: 1.0 },
-  Apple:   { Nike: 0.30, Adidas: 0.28, Apple: 1.0, Sephora: 0.22 }
+  Apple:  { Apple: 1.00, Orange: 0.82, Banana: 0.48 },
+  Orange: { Apple: 0.82, Orange: 1.00, Banana: 0.65 },
+  Banana: { Apple: 0.48, Orange: 0.65, Banana: 1.00 }
 };
 
-let interactions = {}; // postId -> { like: bool, comment: bool, share: bool }
+let interactions = {}; // postId -> { like, comment, share }
 
 function toggleAction(postId, action) {
   if (!interactions[postId]) interactions[postId] = { like: false, comment: false, share: false };
@@ -330,30 +289,76 @@ function resetFeed() {
 }
 
 function renderFeed() {
-  const html = posts.map(p => {
+  document.getElementById('feed-list').innerHTML = posts.map(p => {
     const act = interactions[p.id] || { like: false, comment: false, share: false };
     const anyActive = act.like || act.comment || act.share;
     return `
       <div class="post-card ${anyActive ? 'liked' : ''}">
         <div class="post-header">
-          <span class="brand-tag">${p.brand}</span>
+          <span class="brand-tag ${p.cls}">${p.brand} Co.</span>
           <span class="cat-tag">${p.cat}</span>
         </div>
-        <div style="font-size:0.87rem; color:#1e293b;">${p.text}</div>
+        <div style="font-size:0.87rem; color:#1e3a8a;">${p.text}</div>
         <div class="post-actions">
           <button class="act-btn ${act.like ? 'active' : ''}" onclick="toggleAction(${p.id}, 'like')">Like</button>
           <button class="act-btn ${act.comment ? 'active' : ''}" onclick="toggleAction(${p.id}, 'comment')">Comment</button>
           <button class="act-btn ${act.share ? 'active' : ''}" onclick="toggleAction(${p.id}, 'share')">Share</button>
-          <span class="muted" style="margin-left:auto; font-size:0.78rem;">${p.peers} similar users engaged</span>
+          <span class="muted" style="margin-left:auto; font-size:0.77rem;">${p.peers} peers engaged</span>
         </div>
       </div>
     `;
   }).join('');
-  document.getElementById('feed-list').innerHTML = html;
+}
+
+function drawLiveGraph(engagedPosts, brandScores) {
+  const svg = document.getElementById('live-cbn-svg');
+  const activeBrands = Object.keys(brandScores).filter(b => brandScores[b] > 0);
+  const brandCoords = { Apple: {x: 420, y: 45}, Orange: {x: 420, y: 105}, Banana: {x: 420, y: 165} };
+
+  let html = '';
+
+  // Brand-to-Brand weighted edges (UPBBP)
+  html += `<line x1="420" y1="45" x2="420" y2="105" stroke="${activeBrands.includes('Apple') || activeBrands.includes('Orange') ? '#f97316' : '#cbd5e1'}" stroke-width="2.5" stroke-dasharray="4,3"/>`;
+  html += `<text x="468" y="78" font-size="9" fill="#ea580c" font-weight="700">C=0.82</text>`;
+  html += `<line x1="420" y1="105" x2="420" y2="165" stroke="${activeBrands.includes('Orange') || activeBrands.includes('Banana') ? '#f97316' : '#cbd5e1'}" stroke-width="2.5" stroke-dasharray="4,3"/>`;
+  html += `<text x="468" y="138" font-size="9" fill="#ea580c" font-weight="700">C=0.65</text>`;
+
+  // Peer node (UPUP)
+  const hasAny = engagedPosts.length > 0;
+  html += `<line x1="70" y1="105" x2="215" y2="40" stroke="${hasAny ? '#2563eb' : '#e2e8f0'}" stroke-width="${hasAny ? 2.5 : 1.5}" stroke-dasharray="3,3"/>`;
+  html += `<circle cx="215" cy="40" r="18" fill="${hasAny ? '#2563eb' : '#94a3b8'}"/>`;
+  html += `<text x="215" y="43" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Peers</text>`;
+
+  // Post nodes & edges
+  engagedPosts.slice(0, 4).forEach((p, idx) => {
+    const py = 85 + idx * 32;
+    const bx = brandCoords[p.brand].x, by = brandCoords[p.brand].y;
+    html += `<line x1="70" y1="105" x2="215" y2="${py}" stroke="#f97316" stroke-width="2.5"/>`;
+    html += `<line x1="215" y1="${py}" x2="${bx}" y2="${by}" stroke="#2563eb" stroke-width="2.5"/>`;
+    html += `<rect x="182" y="${py-12}" width="66" height="24" rx="6" fill="#f97316"/>`;
+    html += `<text x="215" y="${py+3}" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Post #${p.id}</text>`;
+  });
+
+  // Target User node
+  html += `<circle cx="70" cy="105" r="28" fill="#1e3a8a"/>`;
+  html += `<text x="70" y="103" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">You</text>`;
+  html += `<text x="70" y="116" text-anchor="middle" fill="#fed7aa" font-size="9">(User u₁)</text>`;
+
+  // Brand nodes
+  Object.keys(brandCoords).forEach(b => {
+    const {x, y} = brandCoords[b];
+    const active = brandScores[b] > 0;
+    const fill = b === 'Orange' ? (active ? '#ea580c' : '#fdba74') : (active ? '#2563eb' : '#93c5fd');
+    html += `<rect x="${x-38}" y="${y-18}" width="76" height="36" rx="8" fill="${fill}"/>`;
+    html += `<text x="${x}" y="${y+4}" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">${b}</text>`;
+  });
+
+  svg.innerHTML = html;
 }
 
 function updateLiveGNN() {
-  const brandScores = { Nike: 0, Adidas: 0, Sephora: 0, Apple: 0 };
+  const brandScores = { Apple: 0, Orange: 0, Banana: 0 };
+  const engagedPosts = [];
   let totalEng = 0;
   let peerSignal = 0;
 
@@ -361,13 +366,29 @@ function updateLiveGNN() {
     const act = interactions[p.id] || {};
     const weight = (act.like ? 1 : 0) + (act.comment ? 1.5 : 0) + (act.share ? 2 : 0);
     if (weight > 0) {
+      engagedPosts.push(p);
       brandScores[p.brand] += weight;
       totalEng += weight;
-      peerSignal += (p.peers / 70) * weight;
+      peerSignal += (p.peers / 75) * weight;
     }
   });
 
-  // Compute dynamic metapath weights (UPUP, UPBP, UPBBP)
+  drawLiveGraph(engagedPosts, brandScores);
+
+  if (totalEng === 0) {
+    document.getElementById('live-edges-text').innerHTML = "No edges yet — click <strong>Like / Comment / Share</strong> on any Apple, Orange, or Banana post on the left!";
+    document.getElementById('alg1-trace').innerHTML = "Waiting for user interactions to aggregate 1-hop &amp; 2-hop neighbors...";
+  } else {
+    const activeNames = engagedPosts.map(p => `Post #${p.id} (${p.brand})`).join(', ');
+    document.getElementById('live-edges-text').innerHTML = `Active Edges: <strong>You → [${activeNames}]</strong> + weighted Brand-Brand links.`;
+    const loyalBrand = Object.keys(brandScores).reduce((a,b) => brandScores[a] >= brandScores[b] ? a : b);
+    document.getElementById('alg1-trace').innerHTML =
+      `• <strong>UPBP (Brand Loyalty):</strong> Max-pooling posts from <strong>${loyalBrand}</strong>.<br>` +
+      `• <strong>UPBBP (Similar Brand):</strong> Propagating weighted affinity from ${loyalBrand} (e.g., Apple↔Orange C=0.82).<br>` +
+      `• <strong>UPUP (Similar Users):</strong> Aggregating ${engagedPosts.reduce((s,p)=>s+p.peers,0)} peer co-engagements.`;
+  }
+
+  // Attention weights
   let w_upbp = 0.33, w_upbbp = 0.33, w_upup = 0.34;
   if (totalEng > 0) {
     const maxBrand = Math.max(...Object.values(brandScores));
@@ -382,9 +403,9 @@ function updateLiveGNN() {
   }
 
   document.getElementById('live-gnn-bars').innerHTML = [
-    { name: 'Brand Loyalty (UPBP)', val: w_upbp, col: '#0d9488' },
-    { name: 'Similar Brand Affinity (UPBBP)', val: w_upbbp, col: '#d97706' },
-    { name: 'Similar User / Peers (UPUP)', val: w_upup, col: '#2563eb' }
+    { name: 'β₁ Brand Loyalty (UPBP)', val: w_upbp, col: '#ea580c' },
+    { name: 'β₂ Similar Brand Affinity (UPBBP)', val: w_upbbp, col: '#2563eb' },
+    { name: 'β₃ Similar User / Peers (UPUP)', val: w_upup, col: '#1e3a8a' }
   ].map(d => `
     <div class="bar-wrap">
       <div class="bar-top"><span>${d.name}</span><span>${(d.val*100).toFixed(1)}%</span></div>
@@ -393,17 +414,6 @@ function updateLiveGNN() {
   `).join('');
 
   const brandTotal = Math.max(1, Object.values(brandScores).reduce((a,b)=>a+b, 0));
-  document.getElementById('brand-loyalty-bars').innerHTML = Object.keys(brandScores).map(b => {
-    const pct = totalEng === 0 ? 0 : (brandScores[b] / brandTotal) * 100;
-    return `
-      <div class="bar-wrap">
-        <div class="bar-top"><span>${b}</span><span>${pct.toFixed(0)}%</span></div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:#3b82f6;"></div></div>
-      </div>
-    `;
-  }).join('');
-
-  // Next post predictions using Brand Loyalty + Brand Affinity C(b_i, b_j)
   document.getElementById('next-post-preds').innerHTML = Object.keys(brandScores).map(targetB => {
     let prob = 0.15;
     if (totalEng > 0) {
@@ -414,71 +424,17 @@ function updateLiveGNN() {
       prob = Math.min(0.95, 0.12 + 0.82 * affinitySum);
     }
     const pct = Math.round(prob * 100);
-    const tag = pct >= 55 ? 'Target Ad' : 'Skip (Avoid Annoyance)';
-    const col = pct >= 55 ? '#0d9488' : '#64748b';
+    const target = pct >= 55;
     return `
-      <div class="kpi-box">
-        <div class="kpi-val" style="color:${col};">${pct}%</div>
-        <div class="kpi-lbl"><strong>${targetB}</strong> Next Post<br>${tag}</div>
+      <div class="kpi-box" style="border-color:${target ? '#f97316' : '#dbeafe'};">
+        <div class="kpi-val" style="color:${target ? '#ea580c' : '#2563eb'};">${pct}%</div>
+        <div class="kpi-lbl"><strong>${targetB} Co.</strong><br>${target ? 'TARGET AD' : 'SKIP (Save Cost)'}</div>
       </div>
     `;
   }).join('');
 }
 
-// TAB 2: Metapath highlighting
-function selectMetapath(mp, btn) {
-  if (btn) {
-    btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-  const allEdges = ['e-u1-p1','e-p1-u2','e-u2-p2','e-p1-b1','e-b1-p3','e-b1-b2','e-b2-p4'];
-  allEdges.forEach(id => {
-    const el = document.getElementById(id);
-    el.setAttribute('stroke', '#cbd5e1');
-    el.setAttribute('stroke-width', '2.5');
-  });
-  const exp = document.getElementById('metapath-explain');
-  if (mp === 'UPUP') {
-    ['e-u1-p1','e-p1-u2','e-u2-p2'].forEach(id => {
-      document.getElementById(id).setAttribute('stroke', '#2563eb');
-      document.getElementById(id).setAttribute('stroke-width', '5');
-    });
-    exp.style.borderLeftColor = '#2563eb'; exp.style.background = '#eff6ff';
-    exp.innerHTML = '<strong>UPUP (Similar User Factor):</strong> User 1 and User 2 both liked Post 1. Because of <em>homophily</em>, User 1 is likely to engage with Post 2 that User 2 liked.';
-  } else if (mp === 'UPBP') {
-    ['e-u1-p1','e-p1-b1','e-b1-p3'].forEach(id => {
-      document.getElementById(id).setAttribute('stroke', '#0d9488');
-      document.getElementById(id).setAttribute('stroke-width', '5');
-    });
-    exp.style.borderLeftColor = '#0d9488'; exp.style.background = '#f0fdfa';
-    exp.innerHTML = '<strong>UPBP (Brand Loyalty Factor):</strong> User 1 engaged with Post 1 from Brand A. Brand trust implies User 1 is likely to engage with Post 3 from the same Brand A.';
-  } else {
-    ['e-u1-p1','e-p1-b1','e-b1-b2','e-b2-p4'].forEach(id => {
-      document.getElementById(id).setAttribute('stroke', '#d97706');
-      document.getElementById(id).setAttribute('stroke-width', '5');
-    });
-    exp.style.borderLeftColor = '#d97706'; exp.style.background = '#fffbeb';
-    exp.innerHTML = '<strong>UPBBP (Similar Brand Factor):</strong> Brand A and Brand B have high Wikipedia cosine similarity C(A,B). User 1 is predicted to engage with Post 4 from Brand B.';
-  }
-}
-
-function showUserAttn(u, btn) {
-  if (btn) {
-    btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-  const data = u === 1
-    ? [{name:'Similar User (UPUP)', val:0.185, col:'#2563eb'}, {name:'Brand Loyalty (UPBP)', val:0.286, col:'#0d9488'}, {name:'Similar Brand (UPBBP)', val:0.529, col:'#d97706'}]
-    : [{name:'Similar User (UPUP)', val:0.388, col:'#2563eb'}, {name:'Brand Loyalty (UPBP)', val:0.439, col:'#0d9488'}, {name:'Similar Brand (UPBBP)', val:0.173, col:'#d97706'}];
-  document.getElementById('attn-bars').innerHTML = data.map(d => `
-    <div class="bar-wrap">
-      <div class="bar-top"><span>${d.name}</span><span>${d.val.toFixed(3)}</span></div>
-      <div class="bar-bg"><div class="bar-fill" style="width:${d.val*100}%; background:${d.col};"></div></div>
-    </div>
-  `).join('');
-}
-
-// TAB 3: Benchmark Chart (Table 3)
+// TAB 2: Benchmark Chart (Table 3)
 const benchData = [
   {name:'MLP', acc:0.637, prec:0.616, rec:0.620, f1:0.616, auc:0.655},
   {name:'DeepWalk', acc:0.681, prec:0.797, rec:0.716, f1:0.744, auc:0.750},
@@ -507,7 +463,7 @@ function renderBench(metric, btn) {
     const h = ((val - 0.5) / 0.45) * plotH;
     const x = padL + 10 + i * barW;
     const y = (H - padB) - h;
-    const col = i === benchData.length - 1 ? '#0d9488' : '#3b82f6';
+    const col = i === benchData.length - 1 ? '#f97316' : '#2563eb';
     html += `<rect x="${x}" y="${y}" width="${barW-12}" height="${h}" rx="4" fill="${col}"/>`;
     html += `<text x="${x + (barW-12)/2}" y="${y-6}" text-anchor="middle" class="bar-label">${val.toFixed(3)}</text>`;
     html += `<text x="${x + (barW-12)/2}" y="${H-padB+16}" text-anchor="middle" font-size="10" fill="#475569" transform="rotate(20 ${x + (barW-12)/2} ${H-padB+16})">${d.name}</text>`;
@@ -515,7 +471,7 @@ function renderBench(metric, btn) {
   svg.innerHTML = html;
 }
 
-// TAB 4: ROI & Cumulative Gains
+// TAB 3: ROI & Cumulative Gains
 function gaceGainAt(r) {
   const pts = [[0,0],[0.2,0.38],[0.4,0.65],[0.65,0.86],[0.8,0.95],[1.0,1.0]];
   for (let i = 0; i < pts.length - 1; i++) {
@@ -561,21 +517,19 @@ function updateROI() {
   svg.innerHTML = `
     <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" stroke="#94a3b8"/>
     <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#94a3b8"/>
-    <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(1)}" y2="${toY(1)}" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
-    <polyline points="${curvePts}" fill="none" stroke="#ea580c" stroke-width="3.5"/>
-    <line x1="${toX(r)}" y1="${toY(0)}" x2="${toX(r)}" y2="${toY(gaceGain)}" stroke="#dc2626" stroke-dasharray="4,3"/>
-    <line x1="${toX(0)}" y1="${toY(gaceGain)}" x2="${toX(r)}" y2="${toY(gaceGain)}" stroke="#dc2626" stroke-dasharray="4,3"/>
-    <circle cx="${toX(r)}" cy="${toY(gaceGain)}" r="6" fill="#dc2626"/>
-    <text x="${W/2}" y="${H-10}" text-anchor="middle" font-size="11" fill="#475569">% of Users Reached (${reachPct}%)</text>
-    <text x="14" y="${H/2}" text-anchor="middle" font-size="11" fill="#475569" transform="rotate(-90 14 ${H/2})">% Interested Found (${(gaceGain*100).toFixed(0)}%)</text>
+    <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(1)}" y2="${toY(1)}" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+    <polyline points="${curvePts}" fill="none" stroke="#f97316" stroke-width="3.5"/>
+    <line x1="${toX(r)}" y1="${toY(0)}" x2="${toX(r)}" y2="${toY(gaceGain)}" stroke="#ea580c" stroke-dasharray="4,3"/>
+    <line x1="${toX(0)}" y1="${toY(gaceGain)}" x2="${toX(r)}" y2="${toY(gaceGain)}" stroke="#ea580c" stroke-dasharray="4,3"/>
+    <circle cx="${toX(r)}" cy="${toY(gaceGain)}" r="6" fill="#ea580c"/>
+    <text x="${W/2}" y="${H-10}" text-anchor="middle" font-size="11" fill="#1e3a8a">% of Users Reached (${reachPct}%)</text>
+    <text x="14" y="${H/2}" text-anchor="middle" font-size="11" fill="#1e3a8a" transform="rotate(-90 14 ${H/2})">% Interested Found (${(gaceGain*100).toFixed(0)}%)</text>
   `;
 }
 
 // Init
 renderFeed();
 updateLiveGNN();
-selectMetapath('UPUP', document.querySelector('#tab-how .pill'));
-showUserAttn(1, document.querySelector('#tab-how .pill-group:nth-of-type(2) .pill'));
 renderBench('acc', document.querySelector('#tab-why .pill'));
 updateROI();
 </script>
