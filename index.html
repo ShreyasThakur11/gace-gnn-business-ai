@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GACE Interactive Simulation — Graph Neural Networks in Business</title>
+<style>
+  :root {
+    --navy: #0f172a; --blue: #2563eb; --teal: #0d9488; --amber: #d97706;
+    --rose: #dc2626; --slate: #475569; --bg: #f8fafc; --card: #ffffff;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--navy); line-height: 1.5; }
+  header { background: var(--navy); color: #fff; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  header h1 { font-size: 1.3rem; font-weight: 700; }
+  header p { font-size: 0.84rem; color: #94a3b8; }
+  .header-actions { display: flex; gap: 10px; align-items: center; }
+  .btn-download { background: #10b981; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; transition: background 0.15s; }
+  .btn-download:hover { background: #059669; }
+  .badge { background: rgba(37,99,235,0.25); color: #93c5fd; padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1px solid rgba(147,197,253,0.3); }
+
+  nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 32px; display: flex; gap: 6px; overflow-x: auto; }
+  .tab-btn { background: none; border: none; padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: var(--slate); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+  main { max-width: 1200px; margin: 22px auto; padding: 0 20px 48px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+  .card h2 { font-size: 1.08rem; margin-bottom: 8px; color: var(--navy); }
+  .card h3 { font-size: 0.94rem; margin-bottom: 6px; color: var(--navy); }
+  .muted { color: var(--slate); font-size: 0.87rem; }
+
+  .pill-group { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .pill { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: #f1f5f9; color: var(--navy); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .pill.teal.active { background: var(--teal); border-color: var(--teal); }
+  .pill.amber.active { background: var(--amber); border-color: var(--amber); }
+
+  .btn-primary { background: var(--blue); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px; }
+  .btn-primary:hover { background: #1d4ed8; }
+
+  label.field-lbl { display: block; font-size: 0.84rem; font-weight: 700; margin: 10px 0 4px; color: var(--navy); }
+  select, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; background: #fff; }
+  textarea { resize: vertical; min-height: 68px; }
+
+  .persona-card { border: 1px solid var(--border); border-radius: 10px; padding: 13px; margin-bottom: 10px; background: #f8fafc; transition: all 0.25s; }
+  .persona-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .prob-badge { font-size: 0.88rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .target-yes { background: #dcfce7; color: #166534; }
+  .target-no { background: #fee2e2; color: #991b1b; }
+
+  .kpi-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+  .kpi-val { font-size: 1.5rem; font-weight: 800; color: var(--blue); }
+  .kpi-lbl { font-size: 0.78rem; color: var(--slate); margin-top: 2px; }
+
+  .slider-row { margin: 14px 0; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
+  input[type=range] { width: 100%; accent-color: var(--blue); }
+
+  .step-item { display: flex; gap: 14px; padding: 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px; background: #fff; }
+  .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+
+  svg { width: 100%; height: auto; display: block; }
+  .bar-label { font-size: 11px; fill: #334155; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>GACE Interactive Simulation: Graph Neural Networks in Business</h1>
+    <p>Ma, Hu, Lu, &amp; Bhattacharyya (<em>Information Systems Research</em>, 2025) — Customer Engagement Prediction</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn-download" href="./GACE_GNN_Business_Presentation.pptx" download>Download PPTX</a>
+    <span class="badge">AI &amp; ML in Business</span>
+  </div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="switchTab('live', this)">1. Real-Life Brand Post Simulator</button>
+  <button class="tab-btn" onclick="switchTab('how', this)">2. How GNN &amp; GACE Work</button>
+  <button class="tab-btn" onclick="switchTab('why', this)">3. Why GNN Beats Current Models</button>
+  <button class="tab-btn" onclick="switchTab('roi', this)">4. Business ROI Simulator</button>
+  <button class="tab-btn" onclick="switchTab('use', this)">5. How to Use It (Playbook)</button>
+</nav>
+
+<main>
+  <!-- TAB 1: REAL-LIFE BRAND POST SIMULATOR -->
+  <section id="tab-live" class="panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Step 1: Draft a Real-Life Social Media Brand Post</h2>
+        <p class="muted">Choose a brand and post category (just like GACE's GPT-3.5 + GloVe post encoder) and see how GACE predicts which customers will engage.</p>
+
+        <label class="field-lbl" for="sel-brand">Select Brand</label>
+        <select id="sel-brand" onchange="runLiveDemo()">
+          <option value="Nike">Nike (Sportswear)</option>
+          <option value="Adidas">Adidas (Sportswear — High Affinity to Nike)</option>
+          <option value="Sephora">Sephora (Cosmetics)</option>
+          <option value="Apple">Apple (Consumer Tech)</option>
+        </select>
+
+        <label class="field-lbl" for="sel-cat">Post Content Category (Section 3.1.1)</label>
+        <select id="sel-cat" onchange="runLiveDemo()">
+          <option value="Discounts">Discounts &amp; Flash Sale</option>
+          <option value="Product Promotion">Product Promotion / New Drop</option>
+          <option value="Entertainment">Entertainment / Behind-the-Scenes</option>
+          <option value="Informational">Informational / News</option>
+          <option value="Engagement">Engagement / Poll</option>
+          <option value="Customer Support">Customer Support</option>
+        </select>
+
+        <label class="field-lbl" for="txt-post">Post Caption</label>
+        <textarea id="txt-post">Weekend Flash Sale! Get 25% off the new Air Zoom collection before Sunday midnight.</textarea>
+
+        <button class="btn-primary" onclick="runLiveDemo()">Run GACE Real-Time Prediction</button>
+
+        <div id="live-trace" style="margin-top:14px; padding:12px; background:#eff6ff; border-radius:8px; border-left:4px solid var(--blue); font-size:0.85rem;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Step 2: GACE Live Customer Predictions &amp; Explanations</h2>
+        <p class="muted" style="margin-bottom:10px;">GACE combines each user's 3 metapath attention weights (&beta;) + time decay (&alpha;) to decide who to target and who to skip (avoiding the 13% annoyance cost).</p>
+        <div id="persona-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: HOW GNN & GACE WORK -->
+  <section id="tab-how" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Interactive Customer-Brand Network (CBN) &amp; Metapaths</h2>
+        <p class="muted">Click a theory-driven metapath below to see how GACE passes messages across Users, Posts, and Brands.</p>
+        <div class="pill-group">
+          <button class="pill active" onclick="selectMetapath('UPUP', this)">UPUP (Similar User)</button>
+          <button class="pill teal" onclick="selectMetapath('UPBP', this)">UPBP (Brand Loyalty)</button>
+          <button class="pill amber" onclick="selectMetapath('UPBBP', this)">UPBBP (Similar Brand)</button>
+        </div>
+
+        <svg viewBox="0 0 600 320" id="cbn-svg" style="background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">
+          <line id="e-u1-p1" x1="90" y1="160" x2="210" y2="90" stroke="#cbd5e1" stroke-width="2.5"/>
+          <line id="e-p1-u2" x1="210" y1="90" x2="350" y2="60" stroke="#cbd5e1" stroke-width="2.5"/>
+          <line id="e-u2-p2" x1="350" y1="60" x2="500" y2="90" stroke="#cbd5e1" stroke-width="2.5"/>
+          <line id="e-p1-b1" x1="210" y1="90" x2="290" y2="210" stroke="#cbd5e1" stroke-width="2.5"/>
+          <line id="e-b1-p3" x1="290" y1="210" x2="500" y2="195" stroke="#cbd5e1" stroke-width="2.5"/>
+          <line id="e-b1-b2" x1="290" y1="210" x2="390" y2="270" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="5,4"/>
+          <line id="e-b2-p4" x1="390" y1="270" x2="500" y2="270" stroke="#cbd5e1" stroke-width="2.5"/>
+
+          <circle cx="90" cy="160" r="28" fill="#1e293b"/>
+          <text x="90" y="157" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">User 1</text>
+          <text x="90" y="172" text-anchor="middle" fill="#93c5fd" font-size="10">(Target)</text>
+
+          <rect x="175" y="68" width="70" height="44" rx="8" fill="#2563eb"/>
+          <text x="210" y="94" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Post 1</text>
+
+          <circle cx="350" cy="60" r="24" fill="#475569"/>
+          <text x="350" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">User 2</text>
+
+          <rect x="465" y="68" width="80" height="44" rx="8" fill="#3b82f6"/>
+          <text x="505" y="94" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Post 2 (?)</text>
+
+          <polygon points="290,180 322,210 290,240 258,210" fill="#0d9488"/>
+          <text x="290" y="214" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Brand A</text>
+
+          <rect x="465" y="173" width="80" height="44" rx="8" fill="#0d9488"/>
+          <text x="505" y="199" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Post 3 (?)</text>
+
+          <polygon points="390,240 422,270 390,300 358,270" fill="#d97706"/>
+          <text x="390" y="274" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Brand B</text>
+
+          <rect x="465" y="248" width="80" height="44" rx="8" fill="#d97706"/>
+          <text x="505" y="274" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Post 4 (?)</text>
+        </svg>
+
+        <div id="metapath-explain" style="margin-top:12px; padding:12px; background:#eff6ff; border-radius:8px; border-left:4px solid #2563eb; font-size:0.88rem;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Explainable Attention &amp; Time Decay</h2>
+        <p class="muted">GACE learns custom attention weights (&beta;) per user, plus a time decay &alpha; = (1 + e<sup>-t</sup>)<sup>-1</sup> so recent behavior matters more.</p>
+
+        <div class="pill-group">
+          <button class="pill active" onclick="showUserAttn(1, this)">User 1 (Brand Explorer)</button>
+          <button class="pill" onclick="showUserAttn(2, this)">User 2 (Brand Loyalist)</button>
+        </div>
+
+        <div id="attn-bars" style="margin-top:14px;"></div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;">
+        <h3>Time-Aware Aggregation (&alpha;<sub>t</sub>)</h3>
+        <p class="muted" style="margin-bottom:10px;">Recent time windows receive higher weight in Algorithm 3:</p>
+        <div class="grid-2" style="grid-template-columns: repeat(4,1fr); gap:8px;">
+          <div class="kpi-box"><div class="kpi-val" style="font-size:1.1rem;">0.731</div><div class="kpi-lbl">T1 (Oldest)</div></div>
+          <div class="kpi-box"><div class="kpi-val" style="font-size:1.1rem;">0.881</div><div class="kpi-lbl">T2</div></div>
+          <div class="kpi-box"><div class="kpi-val" style="font-size:1.1rem;">0.953</div><div class="kpi-lbl">T3</div></div>
+          <div class="kpi-box"><div class="kpi-val" style="font-size:1.1rem; color:var(--teal);">0.982</div><div class="kpi-lbl">T4 (Latest)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: WHY GNN BEATS CURRENT MODELS -->
+  <section id="tab-why" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Benchmark Results (Facebook: 666,188 Engagements)</h2>
+        <p class="muted">Select a metric from Paper Table 3 to compare GACE against 8 baselines:</p>
+        <div class="pill-group">
+          <button class="pill active" onclick="renderBench('acc', this)">Accuracy</button>
+          <button class="pill" onclick="renderBench('prec', this)">Precision</button>
+          <button class="pill" onclick="renderBench('rec', this)">Recall</button>
+          <button class="pill" onclick="renderBench('f1', this)">F1 Score</button>
+          <button class="pill" onclick="renderBench('auc', this)">AUC</button>
+        </div>
+        <svg id="bench-svg" viewBox="0 0 560 310"></svg>
+      </div>
+
+      <div class="card">
+        <h2>Why GACE Beats Traditional Models</h2>
+        <div class="step-item">
+          <div class="step-num" style="background:var(--rose);">✕</div>
+          <div>
+            <h3>Traditional ML (LogReg, SVM, Decision Trees, MLP)</h3>
+            <p class="muted">Treats each user-post pair as an isolated row. Requires manual feature engineering and misses social influence &amp; brand networks. (MLP Accuracy: <strong>0.637</strong>)</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:var(--amber);">~</div>
+          <div>
+            <h3>Standard Graph Models (DeepWalk, GraphSAGE, HAN, MAGNN)</h3>
+            <p class="muted">Use random or heuristic paths without marketing theory, and lack temporal decay or Wikipedia brand-affinity edges. (Best Baseline MAGNN Acc: <strong>0.767</strong>)</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:var(--teal);">✓</div>
+          <div>
+            <h3>GACE (Theory-Guided GNN + Attention + Time Decay)</h3>
+            <p class="muted">Combines consumer behavior theory (UPUP, UPBP, UPBBP), LLM post categorization, and time decay to hit <strong>0.824 Accuracy (+7.43%)</strong> and <strong>0.889 Precision</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUSINESS ROI SIMULATOR -->
+  <section id="tab-roi" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Interactive Marketing Campaign Simulator</h2>
+        <p class="muted">Adjust campaign parameters to see how GACE saves ad budget and reduces customer annoyance (13% annoyance rate on false positives).</p>
+
+        <div class="slider-row">
+          <label><span>Total Audience Size</span><span id="lbl-users">1,000</span></label>
+          <input type="range" id="sl-users" min="500" max="10000" step="500" value="1000" oninput="updateROI()">
+        </div>
+        <div class="slider-row">
+          <label><span>Campaign Reach (% of Users Contacted)</span><span id="lbl-reach">40%</span></label>
+          <input type="range" id="sl-reach" min="10" max="100" step="5" value="40" oninput="updateROI()">
+        </div>
+        <div class="slider-row">
+          <label><span>Cost per Ad Impression ($)</span><span id="lbl-cost">$1.00</span></label>
+          <input type="range" id="sl-cost" min="0.25" max="5.00" step="0.25" value="1.00" oninput="updateROI()">
+        </div>
+
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="kpi-box"><div class="kpi-val" id="kpi-gace-cap" style="color:var(--teal);">325</div><div class="kpi-lbl">Interested Users Captured (GACE)</div></div>
+          <div class="kpi-box"><div class="kpi-val" id="kpi-rand-cap" style="color:var(--slate);">200</div><div class="kpi-lbl">Captured (Random)</div></div>
+          <div class="kpi-box"><div class="kpi-val" id="kpi-annoy" style="color:var(--amber);">9.8</div><div class="kpi-lbl">Annoyed Users (GACE)</div></div>
+        </div>
+        <p id="roi-summary" class="muted" style="margin-top:12px; font-weight:600; color:var(--navy);"></p>
+      </div>
+
+      <div class="card">
+        <h2>Cumulative Gains Curve (Paper Figure 6)</h2>
+        <p class="muted">Orange: GACE targeting | Dashed: Random outreach | Red dot: Your current reach %</p>
+        <svg id="gains-svg" viewBox="0 0 500 320" style="margin-top:10px;"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: HOW TO USE IT -->
+  <section id="tab-use" class="panel">
+    <div class="card">
+      <h2>5-Step Business Implementation Playbook</h2>
+      <p class="muted" style="margin-bottom:16px;">How a company deploys GACE for social media marketing on Instagram, Facebook, X, or YouTube:</p>
+
+      <div class="step-item"><div class="step-num">1</div><div><h3>Collect Interaction Logs &amp; Segment by Time</h3><p class="muted">Export likes, comments, shares, post IDs, and brand IDs. Split into chronological windows (e.g., T1–T4) to capture evolving trends.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div><h3>Encode Post Content Automatically</h3><p class="muted">Combine GloVe word embeddings with LLM (GPT) classification into 6 categories: Product Promotion, Discounts, News, Entertainment, Engagement, Support.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div><h3>Quantify Brand Affinities</h3><p class="muted">Embed each brand's Wikipedia page (or brand bio) and compute cosine similarity C(b<sub>i</sub>, b<sub>j</sub>) to create weighted brand-brand edges.</p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div><h3>Train Metapath GNN + Attention Layer</h3><p class="muted">Aggregate UPUP, UPBP, and UPBBP neighborhoods using max-pooling, learn user attention weights &beta;, and apply time decay &alpha;.</p></div></div>
+      <div class="step-item"><div class="step-num">5</div><div><h3>Score New Posts &amp; Target Top K%</h3><p class="muted">Feed a newly drafted post + user vector into the 3-layer MLP. Rank users by predicted engagement probability and target only the top K% matching your budget.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// TAB 1: Real-life Brand Post Simulator
+const brandAffinity = {
+  Nike:    { Nike: 1.0, Adidas: 0.88, Apple: 0.30, Sephora: 0.12 },
+  Adidas:  { Nike: 0.88, Adidas: 1.0, Apple: 0.28, Sephora: 0.14 },
+  Sephora: { Nike: 0.12, Adidas: 0.14, Apple: 0.22, Sephora: 1.0 },
+  Apple:   { Nike: 0.30, Adidas: 0.28, Apple: 1.0, Sephora: 0.22 }
+};
+
+const personas = [
+  {
+    name: "Aarav (Nike Brand Loyalist)",
+    history: "Liked 9 Nike posts in T3–T4",
+    loyalBrand: "Nike",
+    peerBrand: "Nike",
+    attn: { upup: 0.22, upbp: 0.61, upbbp: 0.17 },
+    favCat: "Product Promotion"
+  },
+  {
+    name: "Priya (Sportswear Explorer)",
+    history: "Engages with Adidas; follows athletic gear",
+    loyalBrand: "Adidas",
+    peerBrand: "Nike",
+    attn: { upup: 0.19, upbp: 0.28, upbbp: 0.53 },
+    favCat: "Discounts"
+  },
+  {
+    name: "Rohan (Social Trendsetter)",
+    history: "Peers frequently share viral tech & sneaker drops",
+    loyalBrand: "Apple",
+    peerBrand: "Nike",
+    attn: { upup: 0.58, upbp: 0.24, upbbp: 0.18 },
+    favCat: "Entertainment"
+  },
+  {
+    name: "Meera (Beauty & Cosmetics Fan)",
+    history: "Engages mostly with Sephora tutorials",
+    loyalBrand: "Sephora",
+    peerBrand: "Sephora",
+    attn: { upup: 0.25, upbp: 0.55, upbbp: 0.20 },
+    favCat: "Discounts"
+  }
+];
+
+function runLiveDemo() {
+  const brand = document.getElementById('sel-brand').value;
+  const cat = document.getElementById('sel-cat').value;
+  const text = document.getElementById('txt-post').value.trim();
+
+  document.getElementById('live-trace').innerHTML =
+    `<strong>GACE Pipeline Active:</strong> Encoded post for <strong>${brand}</strong> (Category: <em>${cat}</em>, ${text.split(/\s+/).length} words) → Aggregating <code>UPUP</code>, <code>UPBP</code>, and <code>UPBBP</code> neighbors with Time Decay.`;
+
+  const html = personas.map(p => {
+    const isDirectBrand = p.loyalBrand === brand ? 1 : 0;
+    const simBrand = brandAffinity[p.loyalBrand][brand];
+    const peerMatch = p.peerBrand === brand ? 0.85 : 0.15;
+    const catBonus = p.favCat === cat ? 0.12 : 0.0;
+
+    let score = (p.attn.upbp * isDirectBrand) + (p.attn.upbbp * simBrand) + (p.attn.upup * peerMatch) + catBonus;
+    let prob = Math.min(0.96, Math.max(0.08, score * 0.95));
+    let pct = Math.round(prob * 100);
+    let target = pct >= 55;
+
+    let driver = "UPBP (Brand Loyalty)";
+    if (p.attn.upbbp >= p.attn.upbp && p.attn.upbbp >= p.attn.upup) driver = `UPBBP (Similar Brand C=${simBrand.toFixed(2)})`;
+    if (p.attn.upup >= p.attn.upbp && p.attn.upup >= p.attn.upbbp) driver = "UPUP (Peer Homophily)";
+
+    return `
+      <div class="persona-card">
+        <div class="persona-top">
+          <div>
+            <strong>${p.name}</strong>
+            <div class="muted" style="font-size:0.8rem;">${p.history}</div>
+          </div>
+          <span class="prob-badge ${target ? 'target-yes' : 'target-no'}">${pct}% → ${target ? 'TARGET AD' : 'SKIP (Save Cost)'}</span>
+        </div>
+        <div style="margin-top:8px; font-size:0.8rem; color:#334155;">
+          Dominant Driver: <strong>${driver}</strong> | Weights: UPUP ${p.attn.upup} · UPBP ${p.attn.upbp} · UPBBP ${p.attn.upbbp}
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('persona-results').innerHTML = html;
+}
+
+// TAB 2: Metapath highlighting
+function selectMetapath(mp, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const allEdges = ['e-u1-p1','e-p1-u2','e-u2-p2','e-p1-b1','e-b1-p3','e-b1-b2','e-b2-p4'];
+  allEdges.forEach(id => {
+    const el = document.getElementById(id);
+    el.setAttribute('stroke', '#cbd5e1');
+    el.setAttribute('stroke-width', '2.5');
+  });
+  const exp = document.getElementById('metapath-explain');
+  if (mp === 'UPUP') {
+    ['e-u1-p1','e-p1-u2','e-u2-p2'].forEach(id => {
+      document.getElementById(id).setAttribute('stroke', '#2563eb');
+      document.getElementById(id).setAttribute('stroke-width', '5');
+    });
+    exp.style.borderLeftColor = '#2563eb'; exp.style.background = '#eff6ff';
+    exp.innerHTML = '<strong>UPUP (Similar User Factor):</strong> User 1 and User 2 both liked Post 1. Because of <em>homophily</em>, User 1 is likely to engage with Post 2 that User 2 liked.';
+  } else if (mp === 'UPBP') {
+    ['e-u1-p1','e-p1-b1','e-b1-p3'].forEach(id => {
+      document.getElementById(id).setAttribute('stroke', '#0d9488');
+      document.getElementById(id).setAttribute('stroke-width', '5');
+    });
+    exp.style.borderLeftColor = '#0d9488'; exp.style.background = '#f0fdfa';
+    exp.innerHTML = '<strong>UPBP (Brand Loyalty Factor):</strong> User 1 engaged with Post 1 from Brand A. Brand trust implies User 1 is likely to engage with Post 3 from the same Brand A.';
+  } else {
+    ['e-u1-p1','e-p1-b1','e-b1-b2','e-b2-p4'].forEach(id => {
+      document.getElementById(id).setAttribute('stroke', '#d97706');
+      document.getElementById(id).setAttribute('stroke-width', '5');
+    });
+    exp.style.borderLeftColor = '#d97706'; exp.style.background = '#fffbeb';
+    exp.innerHTML = '<strong>UPBBP (Similar Brand Factor):</strong> Brand A and Brand B have high Wikipedia cosine similarity C(A,B). User 1 is predicted to engage with Post 4 from Brand B.';
+  }
+}
+
+function showUserAttn(u, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const data = u === 1
+    ? [{name:'Similar User (UPUP)', val:0.185, col:'#2563eb'}, {name:'Brand Loyalty (UPBP)', val:0.286, col:'#0d9488'}, {name:'Similar Brand (UPBBP)', val:0.529, col:'#d97706'}]
+    : [{name:'Similar User (UPUP)', val:0.388, col:'#2563eb'}, {name:'Brand Loyalty (UPBP)', val:0.439, col:'#0d9488'}, {name:'Similar Brand (UPBBP)', val:0.173, col:'#d97706'}];
+  document.getElementById('attn-bars').innerHTML = data.map(d => `
+    <div style="margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600;">
+        <span>${d.name}</span><span>${d.val.toFixed(3)}</span>
+      </div>
+      <div style="background:#e2e8f0; border-radius:6px; height:14px; overflow:hidden; margin-top:4px;">
+        <div style="width:${d.val*100}%; background:${d.col}; height:100%; transition:width 0.3s;"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// TAB 3: Benchmark Chart (Table 3)
+const benchData = [
+  {name:'MLP', acc:0.637, prec:0.616, rec:0.620, f1:0.616, auc:0.655},
+  {name:'DeepWalk', acc:0.681, prec:0.797, rec:0.716, f1:0.744, auc:0.750},
+  {name:'GraphSAGE', acc:0.685, prec:0.802, rec:0.740, f1:0.767, auc:0.757},
+  {name:'JODIE', acc:0.688, prec:0.803, rec:0.740, f1:0.768, auc:0.763},
+  {name:'metapath2vec', acc:0.700, prec:0.806, rec:0.746, f1:0.776, auc:0.788},
+  {name:'RGCN', acc:0.721, prec:0.809, rec:0.780, f1:0.790, auc:0.792},
+  {name:'HAN', acc:0.745, prec:0.840, rec:0.801, f1:0.803, auc:0.834},
+  {name:'MAGNN', acc:0.767, prec:0.856, rec:0.764, f1:0.812, auc:0.803},
+  {name:'GACE (Ours)', acc:0.824, prec:0.889, rec:0.857, f1:0.860, auc:0.875}
+];
+
+function renderBench(metric, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const svg = document.getElementById('bench-svg');
+  const W = 560, H = 310, padL = 40, padB = 55, padT = 20;
+  const plotH = H - padB - padT;
+  const barW = (W - padL - 20) / benchData.length;
+  let html = `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#94a3b8"/>`;
+  html += `<line x1="${padL}" y1="${H-padB}" x2="${W-10}" y2="${H-padB}" stroke="#94a3b8"/>`;
+  benchData.forEach((d, i) => {
+    const val = d[metric];
+    const h = ((val - 0.5) / 0.45) * plotH;
+    const x = padL + 10 + i * barW;
+    const y = (H - padB) - h;
+    const col = i === benchData.length - 1 ? '#0d9488' : '#3b82f6';
+    html += `<rect x="${x}" y="${y}" width="${barW-12}" height="${h}" rx="4" fill="${col}"/>`;
+    html += `<text x="${x + (barW-12)/2}" y="${y-6}" text-anchor="middle" class="bar-label">${val.toFixed(3)}</text>`;
+    html += `<text x="${x + (barW-12)/2}" y="${H-padB+16}" text-anchor="middle" font-size="10" fill="#475569" transform="rotate(20 ${x + (barW-12)/2} ${H-padB+16})">${d.name}</text>`;
+  });
+  svg.innerHTML = html;
+}
+
+// TAB 4: ROI & Cumulative Gains
+function gaceGainAt(r) {
+  const pts = [[0,0],[0.2,0.38],[0.4,0.65],[0.65,0.86],[0.8,0.95],[1.0,1.0]];
+  for (let i = 0; i < pts.length - 1; i++) {
+    if (r >= pts[i][0] && r <= pts[i+1][0]) {
+      const t = (r - pts[i][0]) / (pts[i+1][0] - pts[i][0]);
+      return pts[i][1] + t * (pts[i+1][1] - pts[i][1]);
+    }
+  }
+  return r;
+}
+
+function updateROI() {
+  const users = +document.getElementById('sl-users').value;
+  const reachPct = +document.getElementById('sl-reach').value;
+  const cost = +document.getElementById('sl-cost').value;
+  document.getElementById('lbl-users').innerText = users.toLocaleString();
+  document.getElementById('lbl-reach').innerText = reachPct + '%';
+  document.getElementById('lbl-cost').innerText = '$' + cost.toFixed(2);
+
+  const r = reachPct / 100;
+  const interestedTotal = users * 0.50;
+  const contacted = users * r;
+  const gaceGain = gaceGainAt(r);
+  const gaceCaptured = Math.round(interestedTotal * gaceGain);
+  const randCaptured = Math.round(interestedTotal * r);
+  const falsePos = Math.max(0, contacted - gaceCaptured);
+  const annoyed = (0.13 * falsePos).toFixed(1);
+  const savedSpend = ((users - contacted) * cost).toFixed(0);
+
+  document.getElementById('kpi-gace-cap').innerText = gaceCaptured;
+  document.getElementById('kpi-rand-cap').innerText = randCaptured;
+  document.getElementById('kpi-annoy').innerText = annoyed;
+  document.getElementById('roi-summary').innerText =
+    `Targeting top ${reachPct}% (${contacted.toLocaleString()} users) captures ${(gaceGain*100).toFixed(1)}% of interested users and saves $${Number(savedSpend).toLocaleString()} vs. mass outreach.`;
+
+  const svg = document.getElementById('gains-svg');
+  const W = 500, H = 320, pad = 45;
+  const pw = W - 2*pad, ph = H - 2*pad;
+  const toX = v => pad + v * pw;
+  const toY = v => (H - pad) - v * ph;
+
+  const curvePts = [0,0.1,0.2,0.3,0.4,0.5,0.65,0.8,0.9,1.0].map(x => `${toX(x)},${toY(gaceGainAt(x))}`).join(' ');
+  svg.innerHTML = `
+    <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" stroke="#94a3b8"/>
+    <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#94a3b8"/>
+    <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(1)}" y2="${toY(1)}" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+    <polyline points="${curvePts}" fill="none" stroke="#ea580c" stroke-width="3.5"/>
+    <line x1="${toX(r)}" y1="${toY(0)}" x2="${toX(r)}" y2="${toY(gaceGain)}" stroke="#dc2626" stroke-dasharray="4,3"/>
+    <line x1="${toX(0)}" y1="${toY(gaceGain)}" x2="${toX(r)}" y2="${toY(gaceGain)}" stroke="#dc2626" stroke-dasharray="4,3"/>
+    <circle cx="${toX(r)}" cy="${toY(gaceGain)}" r="6" fill="#dc2626"/>
+    <text x="${W/2}" y="${H-10}" text-anchor="middle" font-size="11" fill="#475569">% of Users Reached (${reachPct}%)</text>
+    <text x="14" y="${H/2}" text-anchor="middle" font-size="11" fill="#475569" transform="rotate(-90 14 ${H/2})">% Interested Found (${(gaceGain*100).toFixed(0)}%)</text>
+  `;
+}
+
+// Init all views
+runLiveDemo();
+selectMetapath('UPUP', document.querySelector('#tab-how .pill'));
+showUserAttn(1, document.querySelector('#tab-how .pill-group:nth-of-type(2) .pill'));
+renderBench('acc', document.querySelector('#tab-why .pill'));
+updateROI();
+</script>
+</body>
+</html>
