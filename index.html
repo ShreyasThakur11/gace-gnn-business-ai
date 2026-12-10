@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GACE Interactive Simulation — Graph Neural Networks in Business</title>
+<title>GACE Live GNN Simulation — Customer Engagement &amp; Brand Loyalty</title>
 <style>
   :root {
     --navy: #0f172a; --blue: #2563eb; --teal: #0d9488; --amber: #d97706;
@@ -12,61 +12,60 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: var(--bg); color: var(--navy); line-height: 1.5; }
-  header { background: var(--navy); color: #fff; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  header h1 { font-size: 1.3rem; font-weight: 700; }
-  header p { font-size: 0.84rem; color: #94a3b8; }
+  header { background: var(--navy); color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  header h1 { font-size: 1.25rem; font-weight: 700; }
+  header p { font-size: 0.83rem; color: #94a3b8; }
   .header-actions { display: flex; gap: 10px; align-items: center; }
-  .btn-download { background: #10b981; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; transition: background 0.15s; }
+  .btn-download { background: #10b981; color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; }
   .btn-download:hover { background: #059669; }
   .badge { background: rgba(37,99,235,0.25); color: #93c5fd; padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1px solid rgba(147,197,253,0.3); }
 
-  nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 32px; display: flex; gap: 6px; overflow-x: auto; }
-  .tab-btn { background: none; border: none; padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: var(--slate); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
-  .tab-btn:hover { color: var(--navy); }
+  nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 28px; display: flex; gap: 6px; overflow-x: auto; }
+  .tab-btn { background: none; border: none; padding: 14px 16px; font-size: 0.9rem; font-weight: 600; color: var(--slate); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
   .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
 
-  main { max-width: 1200px; margin: 22px auto; padding: 0 20px 48px; }
+  main { max-width: 1220px; margin: 22px auto; padding: 0 18px 48px; }
   .panel { display: none; }
-  .panel.active { display: block; animation: fadeIn 0.2s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .panel.active { display: block; }
 
   .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 920px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
-  .card h2 { font-size: 1.08rem; margin-bottom: 8px; color: var(--navy); }
-  .card h3 { font-size: 0.94rem; margin-bottom: 6px; color: var(--navy); }
-  .muted { color: var(--slate); font-size: 0.87rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
+  .card h2 { font-size: 1.06rem; margin-bottom: 6px; color: var(--navy); }
+  .card h3 { font-size: 0.93rem; margin-bottom: 6px; color: var(--navy); }
+  .muted { color: var(--slate); font-size: 0.86rem; }
+
+  .post-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; transition: border-color 0.2s, background 0.2s; }
+  .post-card.liked { border-color: var(--blue); background: #eff6ff; }
+  .post-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .brand-tag { font-weight: 800; font-size: 0.88rem; color: var(--navy); }
+  .cat-tag { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: var(--slate); font-weight: 600; }
+  .post-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .act-btn { padding: 5px 11px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+  .act-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
   .pill-group { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-  .pill { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: #f1f5f9; color: var(--navy); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .pill { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: #f1f5f9; color: var(--navy); font-size: 0.84rem; font-weight: 600; cursor: pointer; }
   .pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
   .pill.teal.active { background: var(--teal); border-color: var(--teal); }
   .pill.amber.active { background: var(--amber); border-color: var(--amber); }
 
-  .btn-primary { background: var(--blue); color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; width: 100%; margin-top: 10px; }
-  .btn-primary:hover { background: #1d4ed8; }
+  .kpi-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+  .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--blue); }
+  .kpi-lbl { font-size: 0.76rem; color: var(--slate); margin-top: 2px; }
 
-  label.field-lbl { display: block; font-size: 0.84rem; font-weight: 700; margin: 10px 0 4px; color: var(--navy); }
-  select, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; background: #fff; }
-  textarea { resize: vertical; min-height: 68px; }
+  .bar-wrap { margin-bottom: 10px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 0.83rem; font-weight: 600; }
+  .bar-bg { background: #e2e8f0; border-radius: 6px; height: 12px; overflow: hidden; margin-top: 4px; }
+  .bar-fill { height: 100%; transition: width 0.3s ease; }
 
-  .persona-card { border: 1px solid var(--border); border-radius: 10px; padding: 13px; margin-bottom: 10px; background: #f8fafc; transition: all 0.25s; }
-  .persona-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .prob-badge { font-size: 0.88rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-  .target-yes { background: #dcfce7; color: #166534; }
-  .target-no { background: #fee2e2; color: #991b1b; }
-
-  .kpi-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
-  .kpi-val { font-size: 1.5rem; font-weight: 800; color: var(--blue); }
-  .kpi-lbl { font-size: 0.78rem; color: var(--slate); margin-top: 2px; }
-
-  .slider-row { margin: 14px 0; }
-  .slider-row label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
+  .slider-row { margin: 12px 0; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
   input[type=range] { width: 100%; accent-color: var(--blue); }
 
-  .step-item { display: flex; gap: 14px; padding: 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px; background: #fff; }
+  .step-item { display: flex; gap: 14px; padding: 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px; background: #fff; }
   .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
 
   svg { width: 100%; height: auto; display: block; }
@@ -77,61 +76,50 @@
 
 <header>
   <div>
-    <h1>GACE Interactive Simulation: Graph Neural Networks in Business</h1>
-    <p>Ma, Hu, Lu, &amp; Bhattacharyya (<em>Information Systems Research</em>, 2025) — Customer Engagement Prediction</p>
+    <h1>GACE Live GNN Simulation: Customer Engagement &amp; Brand Loyalty</h1>
+    <p>Ma, Hu, Lu, &amp; Bhattacharyya (<em>Information Systems Research</em>, 2025) — AI &amp; ML in Business</p>
   </div>
   <div class="header-actions">
     <a class="btn-download" href="./GACE_GNN_Business_Presentation.pptx" download>Download PPTX</a>
-    <span class="badge">AI &amp; ML in Business</span>
+    <span class="badge">Live GNN Demo</span>
   </div>
 </header>
 
 <nav>
-  <button class="tab-btn active" onclick="switchTab('live', this)">1. Real-Life Brand Post Simulator</button>
-  <button class="tab-btn" onclick="switchTab('how', this)">2. How GNN &amp; GACE Work</button>
+  <button class="tab-btn active" onclick="switchTab('feed', this)">1. Live Multi-Post Feed (Try Clicking!)</button>
+  <button class="tab-btn" onclick="switchTab('how', this)">2. How GNN &amp; Metapaths Work</button>
   <button class="tab-btn" onclick="switchTab('why', this)">3. Why GNN Beats Current Models</button>
   <button class="tab-btn" onclick="switchTab('roi', this)">4. Business ROI Simulator</button>
   <button class="tab-btn" onclick="switchTab('use', this)">5. How to Use It (Playbook)</button>
 </nav>
 
 <main>
-  <!-- TAB 1: REAL-LIFE BRAND POST SIMULATOR -->
-  <section id="tab-live" class="panel active">
+  <!-- TAB 1: LIVE MULTI-POST INTERACTIVE FEED -->
+  <section id="tab-feed" class="panel active">
     <div class="grid-2">
       <div class="card">
-        <h2>Step 1: Draft a Real-Life Social Media Brand Post</h2>
-        <p class="muted">Choose a brand and post category (just like GACE's GPT-3.5 + GloVe post encoder) and see how GACE predicts which customers will engage.</p>
-
-        <label class="field-lbl" for="sel-brand">Select Brand</label>
-        <select id="sel-brand" onchange="runLiveDemo()">
-          <option value="Nike">Nike (Sportswear)</option>
-          <option value="Adidas">Adidas (Sportswear — High Affinity to Nike)</option>
-          <option value="Sephora">Sephora (Cosmetics)</option>
-          <option value="Apple">Apple (Consumer Tech)</option>
-        </select>
-
-        <label class="field-lbl" for="sel-cat">Post Content Category (Section 3.1.1)</label>
-        <select id="sel-cat" onchange="runLiveDemo()">
-          <option value="Discounts">Discounts &amp; Flash Sale</option>
-          <option value="Product Promotion">Product Promotion / New Drop</option>
-          <option value="Entertainment">Entertainment / Behind-the-Scenes</option>
-          <option value="Informational">Informational / News</option>
-          <option value="Engagement">Engagement / Poll</option>
-          <option value="Customer Support">Customer Support</option>
-        </select>
-
-        <label class="field-lbl" for="txt-post">Post Caption</label>
-        <textarea id="txt-post">Weekend Flash Sale! Get 25% off the new Air Zoom collection before Sunday midnight.</textarea>
-
-        <button class="btn-primary" onclick="runLiveDemo()">Run GACE Real-Time Prediction</button>
-
-        <div id="live-trace" style="margin-top:14px; padding:12px; background:#eff6ff; border-radius:8px; border-left:4px solid var(--blue); font-size:0.85rem;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h2>Social Media Feed (Click Like / Comment / Share)</h2>
+          <button class="act-btn" onclick="resetFeed()">Reset Interactions</button>
+        </div>
+        <p class="muted" style="margin-bottom:12px;">Interact with any posts below. Watch the GNN on the right update your <strong>Brand Loyalty (UPBP)</strong>, <strong>Similar Brand (UPBBP)</strong>, and <strong>Peer Influence (UPUP)</strong> in real time!</p>
+        <div id="feed-list"></div>
       </div>
 
       <div class="card">
-        <h2>Step 2: GACE Live Customer Predictions &amp; Explanations</h2>
-        <p class="muted" style="margin-bottom:10px;">GACE combines each user's 3 metapath attention weights (&beta;) + time decay (&alpha;) to decide who to target and who to skip (avoiding the 13% annoyance cost).</p>
-        <div id="persona-results"></div>
+        <h2>Your Live GNN Profile &amp; Next-Post Predictions</h2>
+        <p class="muted" style="margin-bottom:10px;">Learned Attention Weights (&beta;) from your graph edges:</p>
+
+        <div id="live-gnn-bars"></div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+        <h3>Brand Loyalty Breakdown (Learned from Your Clicks)</h3>
+        <div id="brand-loyalty-bars" style="margin-top:8px;"></div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+        <h3>GACE Prediction: Will You Engage With a Brand's NEXT Post?</h3>
+        <p class="muted" style="margin-bottom:8px;">Used by marketers to decide who to target (avoiding 13% annoyance):</p>
+        <div id="next-post-preds" class="grid-2" style="grid-template-columns:1fr 1fr; gap:8px;"></div>
       </div>
     </div>
   </section>
@@ -187,14 +175,12 @@
       </div>
 
       <div class="card">
-        <h2>Explainable Attention &amp; Time Decay</h2>
-        <p class="muted">GACE learns custom attention weights (&beta;) per user, plus a time decay &alpha; = (1 + e<sup>-t</sup>)<sup>-1</sup> so recent behavior matters more.</p>
-
+        <h2>Paper Example: Explainable Attention &amp; Time Decay</h2>
+        <p class="muted">From Paper Figure 5: two users engage with the same post for completely different reasons.</p>
         <div class="pill-group">
           <button class="pill active" onclick="showUserAttn(1, this)">User 1 (Brand Explorer)</button>
           <button class="pill" onclick="showUserAttn(2, this)">User 2 (Brand Loyalist)</button>
         </div>
-
         <div id="attn-bars" style="margin-top:14px;"></div>
 
         <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;">
@@ -294,7 +280,6 @@
     <div class="card">
       <h2>5-Step Business Implementation Playbook</h2>
       <p class="muted" style="margin-bottom:16px;">How a company deploys GACE for social media marketing on Instagram, Facebook, X, or YouTube:</p>
-
       <div class="step-item"><div class="step-num">1</div><div><h3>Collect Interaction Logs &amp; Segment by Time</h3><p class="muted">Export likes, comments, shares, post IDs, and brand IDs. Split into chronological windows (e.g., T1–T4) to capture evolving trends.</p></div></div>
       <div class="step-item"><div class="step-num">2</div><div><h3>Encode Post Content Automatically</h3><p class="muted">Combine GloVe word embeddings with LLM (GPT) classification into 6 categories: Product Promotion, Discounts, News, Entertainment, Engagement, Support.</p></div></div>
       <div class="step-item"><div class="step-num">3</div><div><h3>Quantify Brand Affinities</h3><p class="muted">Embed each brand's Wikipedia page (or brand bio) and compute cosine similarity C(b<sub>i</sub>, b<sub>j</sub>) to create weighted brand-brand edges.</p></div></div>
@@ -312,88 +297,132 @@ function switchTab(id, btn) {
   btn.classList.add('active');
 }
 
-// TAB 1: Real-life Brand Post Simulator
-const brandAffinity = {
+// TAB 1: LIVE MULTI-POST INTERACTIVE FEED
+const posts = [
+  { id: 1, brand: "Nike",    cat: "Product Promotion", text: "New Air Max Pulse just dropped! Built for all-day street comfort.", peers: 42 },
+  { id: 2, brand: "Nike",    cat: "Discounts",         text: "Flash Weekend Sale: 25% off all Nike Running gear.", peers: 68 },
+  { id: 3, brand: "Adidas",  cat: "Entertainment",     text: "Behind the scenes with our marathon athletes in Tokyo.", peers: 31 },
+  { id: 4, brand: "Adidas",  cat: "Product Promotion", text: "Ultraboost Light — our lightest running shoe ever.", peers: 54 },
+  { id: 5, brand: "Sephora", cat: "Discounts",         text: "Beauty Insider Event: 20% off skincare & fragrances.", peers: 49 },
+  { id: 6, brand: "Apple",   cat: "Informational",     text: "How Apple Watch tracks heart health & sleep stages.", peers: 61 }
+];
+
+const brandSim = {
   Nike:    { Nike: 1.0, Adidas: 0.88, Apple: 0.30, Sephora: 0.12 },
   Adidas:  { Nike: 0.88, Adidas: 1.0, Apple: 0.28, Sephora: 0.14 },
   Sephora: { Nike: 0.12, Adidas: 0.14, Apple: 0.22, Sephora: 1.0 },
   Apple:   { Nike: 0.30, Adidas: 0.28, Apple: 1.0, Sephora: 0.22 }
 };
 
-const personas = [
-  {
-    name: "Aarav (Nike Brand Loyalist)",
-    history: "Liked 9 Nike posts in T3–T4",
-    loyalBrand: "Nike",
-    peerBrand: "Nike",
-    attn: { upup: 0.22, upbp: 0.61, upbbp: 0.17 },
-    favCat: "Product Promotion"
-  },
-  {
-    name: "Priya (Sportswear Explorer)",
-    history: "Engages with Adidas; follows athletic gear",
-    loyalBrand: "Adidas",
-    peerBrand: "Nike",
-    attn: { upup: 0.19, upbp: 0.28, upbbp: 0.53 },
-    favCat: "Discounts"
-  },
-  {
-    name: "Rohan (Social Trendsetter)",
-    history: "Peers frequently share viral tech & sneaker drops",
-    loyalBrand: "Apple",
-    peerBrand: "Nike",
-    attn: { upup: 0.58, upbp: 0.24, upbbp: 0.18 },
-    favCat: "Entertainment"
-  },
-  {
-    name: "Meera (Beauty & Cosmetics Fan)",
-    history: "Engages mostly with Sephora tutorials",
-    loyalBrand: "Sephora",
-    peerBrand: "Sephora",
-    attn: { upup: 0.25, upbp: 0.55, upbbp: 0.20 },
-    favCat: "Discounts"
-  }
-];
+let interactions = {}; // postId -> { like: bool, comment: bool, share: bool }
 
-function runLiveDemo() {
-  const brand = document.getElementById('sel-brand').value;
-  const cat = document.getElementById('sel-cat').value;
-  const text = document.getElementById('txt-post').value.trim();
+function toggleAction(postId, action) {
+  if (!interactions[postId]) interactions[postId] = { like: false, comment: false, share: false };
+  interactions[postId][action] = !interactions[postId][action];
+  renderFeed();
+  updateLiveGNN();
+}
 
-  document.getElementById('live-trace').innerHTML =
-    `<strong>GACE Pipeline Active:</strong> Encoded post for <strong>${brand}</strong> (Category: <em>${cat}</em>, ${text.split(/\s+/).length} words) → Aggregating <code>UPUP</code>, <code>UPBP</code>, and <code>UPBBP</code> neighbors with Time Decay.`;
+function resetFeed() {
+  interactions = {};
+  renderFeed();
+  updateLiveGNN();
+}
 
-  const html = personas.map(p => {
-    const isDirectBrand = p.loyalBrand === brand ? 1 : 0;
-    const simBrand = brandAffinity[p.loyalBrand][brand];
-    const peerMatch = p.peerBrand === brand ? 0.85 : 0.15;
-    const catBonus = p.favCat === cat ? 0.12 : 0.0;
-
-    let score = (p.attn.upbp * isDirectBrand) + (p.attn.upbbp * simBrand) + (p.attn.upup * peerMatch) + catBonus;
-    let prob = Math.min(0.96, Math.max(0.08, score * 0.95));
-    let pct = Math.round(prob * 100);
-    let target = pct >= 55;
-
-    let driver = "UPBP (Brand Loyalty)";
-    if (p.attn.upbbp >= p.attn.upbp && p.attn.upbbp >= p.attn.upup) driver = `UPBBP (Similar Brand C=${simBrand.toFixed(2)})`;
-    if (p.attn.upup >= p.attn.upbp && p.attn.upup >= p.attn.upbbp) driver = "UPUP (Peer Homophily)";
-
+function renderFeed() {
+  const html = posts.map(p => {
+    const act = interactions[p.id] || { like: false, comment: false, share: false };
+    const anyActive = act.like || act.comment || act.share;
     return `
-      <div class="persona-card">
-        <div class="persona-top">
-          <div>
-            <strong>${p.name}</strong>
-            <div class="muted" style="font-size:0.8rem;">${p.history}</div>
-          </div>
-          <span class="prob-badge ${target ? 'target-yes' : 'target-no'}">${pct}% → ${target ? 'TARGET AD' : 'SKIP (Save Cost)'}</span>
+      <div class="post-card ${anyActive ? 'liked' : ''}">
+        <div class="post-header">
+          <span class="brand-tag">${p.brand}</span>
+          <span class="cat-tag">${p.cat}</span>
         </div>
-        <div style="margin-top:8px; font-size:0.8rem; color:#334155;">
-          Dominant Driver: <strong>${driver}</strong> | Weights: UPUP ${p.attn.upup} · UPBP ${p.attn.upbp} · UPBBP ${p.attn.upbbp}
+        <div style="font-size:0.87rem; color:#1e293b;">${p.text}</div>
+        <div class="post-actions">
+          <button class="act-btn ${act.like ? 'active' : ''}" onclick="toggleAction(${p.id}, 'like')">Like</button>
+          <button class="act-btn ${act.comment ? 'active' : ''}" onclick="toggleAction(${p.id}, 'comment')">Comment</button>
+          <button class="act-btn ${act.share ? 'active' : ''}" onclick="toggleAction(${p.id}, 'share')">Share</button>
+          <span class="muted" style="margin-left:auto; font-size:0.78rem;">${p.peers} similar users engaged</span>
         </div>
       </div>
     `;
   }).join('');
-  document.getElementById('persona-results').innerHTML = html;
+  document.getElementById('feed-list').innerHTML = html;
+}
+
+function updateLiveGNN() {
+  const brandScores = { Nike: 0, Adidas: 0, Sephora: 0, Apple: 0 };
+  let totalEng = 0;
+  let peerSignal = 0;
+
+  posts.forEach(p => {
+    const act = interactions[p.id] || {};
+    const weight = (act.like ? 1 : 0) + (act.comment ? 1.5 : 0) + (act.share ? 2 : 0);
+    if (weight > 0) {
+      brandScores[p.brand] += weight;
+      totalEng += weight;
+      peerSignal += (p.peers / 70) * weight;
+    }
+  });
+
+  // Compute dynamic metapath weights (UPUP, UPBP, UPBBP)
+  let w_upbp = 0.33, w_upbbp = 0.33, w_upup = 0.34;
+  if (totalEng > 0) {
+    const maxBrand = Math.max(...Object.values(brandScores));
+    const loyaltyRatio = maxBrand / totalEng;
+    const raw_bp = 0.25 + 0.55 * loyaltyRatio;
+    const raw_up = 0.20 + 0.35 * (peerSignal / totalEng);
+    const raw_bbp = 0.25 + 0.30 * (1 - loyaltyRatio);
+    const sum = raw_bp + raw_up + raw_bbp;
+    w_upbp = raw_bp / sum;
+    w_upup = raw_up / sum;
+    w_upbbp = raw_bbp / sum;
+  }
+
+  document.getElementById('live-gnn-bars').innerHTML = [
+    { name: 'Brand Loyalty (UPBP)', val: w_upbp, col: '#0d9488' },
+    { name: 'Similar Brand Affinity (UPBBP)', val: w_upbbp, col: '#d97706' },
+    { name: 'Similar User / Peers (UPUP)', val: w_upup, col: '#2563eb' }
+  ].map(d => `
+    <div class="bar-wrap">
+      <div class="bar-top"><span>${d.name}</span><span>${(d.val*100).toFixed(1)}%</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${d.val*100}%; background:${d.col};"></div></div>
+    </div>
+  `).join('');
+
+  const brandTotal = Math.max(1, Object.values(brandScores).reduce((a,b)=>a+b, 0));
+  document.getElementById('brand-loyalty-bars').innerHTML = Object.keys(brandScores).map(b => {
+    const pct = totalEng === 0 ? 0 : (brandScores[b] / brandTotal) * 100;
+    return `
+      <div class="bar-wrap">
+        <div class="bar-top"><span>${b}</span><span>${pct.toFixed(0)}%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%; background:#3b82f6;"></div></div>
+      </div>
+    `;
+  }).join('');
+
+  // Next post predictions using Brand Loyalty + Brand Affinity C(b_i, b_j)
+  document.getElementById('next-post-preds').innerHTML = Object.keys(brandScores).map(targetB => {
+    let prob = 0.15;
+    if (totalEng > 0) {
+      let affinitySum = 0;
+      Object.keys(brandScores).forEach(srcB => {
+        affinitySum += (brandScores[srcB] / brandTotal) * brandSim[srcB][targetB];
+      });
+      prob = Math.min(0.95, 0.12 + 0.82 * affinitySum);
+    }
+    const pct = Math.round(prob * 100);
+    const tag = pct >= 55 ? 'Target Ad' : 'Skip (Avoid Annoyance)';
+    const col = pct >= 55 ? '#0d9488' : '#64748b';
+    return `
+      <div class="kpi-box">
+        <div class="kpi-val" style="color:${col};">${pct}%</div>
+        <div class="kpi-lbl"><strong>${targetB}</strong> Next Post<br>${tag}</div>
+      </div>
+    `;
+  }).join('');
 }
 
 // TAB 2: Metapath highlighting
@@ -442,13 +471,9 @@ function showUserAttn(u, btn) {
     ? [{name:'Similar User (UPUP)', val:0.185, col:'#2563eb'}, {name:'Brand Loyalty (UPBP)', val:0.286, col:'#0d9488'}, {name:'Similar Brand (UPBBP)', val:0.529, col:'#d97706'}]
     : [{name:'Similar User (UPUP)', val:0.388, col:'#2563eb'}, {name:'Brand Loyalty (UPBP)', val:0.439, col:'#0d9488'}, {name:'Similar Brand (UPBBP)', val:0.173, col:'#d97706'}];
   document.getElementById('attn-bars').innerHTML = data.map(d => `
-    <div style="margin-bottom:10px;">
-      <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600;">
-        <span>${d.name}</span><span>${d.val.toFixed(3)}</span>
-      </div>
-      <div style="background:#e2e8f0; border-radius:6px; height:14px; overflow:hidden; margin-top:4px;">
-        <div style="width:${d.val*100}%; background:${d.col}; height:100%; transition:width 0.3s;"></div>
-      </div>
+    <div class="bar-wrap">
+      <div class="bar-top"><span>${d.name}</span><span>${d.val.toFixed(3)}</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${d.val*100}%; background:${d.col};"></div></div>
     </div>
   `).join('');
 }
@@ -546,8 +571,9 @@ function updateROI() {
   `;
 }
 
-// Init all views
-runLiveDemo();
+// Init
+renderFeed();
+updateLiveGNN();
 selectMetapath('UPUP', document.querySelector('#tab-how .pill'));
 showUserAttn(1, document.querySelector('#tab-how .pill-group:nth-of-type(2) .pill'));
 renderBench('acc', document.querySelector('#tab-why .pill'));
