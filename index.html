@@ -130,6 +130,10 @@
           <div class="mech-title">A. Live Customer-Brand Network (CBN) &amp; Metapaths</div>
           <svg viewBox="0 0 540 210" id="live-cbn-svg" style="background:#ffffff; border-radius:8px; border:1px solid #dbeafe;"></svg>
           <div id="live-edges-text" class="muted" style="margin-top:6px; font-size:0.8rem;"></div>
+          <div id="bridge-explain" style="margin-top:8px; padding:8px 10px; background:#fff7ed; border-left:4px solid #f97316; border-radius:6px; font-size:0.8rem; color:#1e3a8a;">
+            <strong>Why are C=0.82 &amp; C=0.65 already here before you click?</strong><br>
+            Think of <strong>Coke &amp; Pepsi</strong>: even before any customer clicks anything, the system already knows from brand profiles (Wikipedia) that <strong>Apple &amp; Orange are 82% similar (C=0.82)</strong>. Your click just connects <em>You → Apple</em>, and GACE immediately sends that signal across the pre-built <code>0.82</code> bridge to <strong>Orange</strong>!
+          </div>
         </div>
 
         <!-- Stage B: Neighborhood Aggregation -->
@@ -382,6 +386,11 @@ function updateLiveGNN() {
     const activeNames = engagedPosts.map(p => `Post #${p.id} (${p.brand})`).join(', ');
     document.getElementById('live-edges-text').innerHTML = `Active Edges: <strong>You → [${activeNames}]</strong> + weighted Brand-Brand links.`;
     const loyalBrand = Object.keys(brandScores).reduce((a,b) => brandScores[a] >= brandScores[b] ? a : b);
+    const topSimTarget = Object.keys(brandSim[loyalBrand]).filter(b => b !== loyalBrand).sort((a,b) => brandSim[loyalBrand][b] - brandSim[loyalBrand][a])[0];
+    const topSimVal = brandSim[loyalBrand][topSimTarget].toFixed(2);
+    document.getElementById('bridge-explain').innerHTML =
+      `<strong>How the pre-built bridge works right now:</strong> You interacted with <strong>${loyalBrand}</strong> → ` +
+      `Your interest travels across the pre-existing <code>C=${topSimVal}</code> brand-similarity bridge to boost <strong>${topSimTarget}</strong> (even without clicking ${topSimTarget}!).`;
     document.getElementById('alg1-trace').innerHTML =
       `• <strong>UPBP (Brand Loyalty):</strong> Max-pooling posts from <strong>${loyalBrand}</strong>.<br>` +
       `• <strong>UPBBP (Similar Brand):</strong> Propagating weighted affinity from ${loyalBrand} (e.g., Apple↔Orange C=0.82).<br>` +
